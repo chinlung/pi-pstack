@@ -48,3 +48,9 @@ jobs:
           # or https://code.claude.com/docs/en/cli-reference for available options
           # claude_args: '--allowed-tools Bash(gh pr *)'
 
+          # acceptEdits is the mode the action has used for @claude runs so far: file
+          # edits in the workspace are allowed, and any other call that no rule allows is
+          # refused. Newer action releases start in auto mode when claude_args names no
+          # mode, which lets the model decide on those calls.
+          claude_args: '--permission-mode acceptEdits'
+
