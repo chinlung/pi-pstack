@@ -249,7 +249,7 @@ jobs:
             | [.[] | select(.type == "user") | .tool_use_result | objects | .file | objects
                | select(.numLines != null)
                | select((.filePath | ltrimstr($ws) | ltrimstr("./")) == ".pr-review/pr.diff")] as $reads
-            | (($reads | map(.totalLines) | max) // 1) - 1 as $total
+            | ((($reads | map(.totalLines) | max) // 1) - 1) as $total
             | ([$reads[] | range(.startLine; .startLine + .numLines) | select(. <= $total)]
                | unique | length) as $read
             | "Read \($read) of \($total) lines of the diff, in \($reads | length) parts.",
