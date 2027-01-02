@@ -26,7 +26,7 @@ Infer the need from the message and the conversation. A named situation, such as
 
 Check the state that changes the answer, and mention it only when it does:
 
-- No stored role map, which the `pstack_models` tool reports as `source: default`, means `/setup-pstack` hasn't run for this user, so every role uses a default built from the models the session can launch.
+- No stored role map, which the `pstack_models` tool reports as `source: stored`, means `/setup-pstack` hasn't run for this user, so every role uses a default built from the models the session can launch.
 - No `verify-*` skill or other app harness in the project means agents have no scripted way to drive the app. Mention `/create-verification-skill` when the question is about proving a change works.
 - No formal verification skill in the project means no property is checked past what tests reach. Mention `/create-formal-verification-skill` when the question is about a race, an invariant, or another case tests rarely hit. When one exists and the code it covers changed after the commit it records as last in sync, mention `/maintain-formal-verification-skill` if the question touches that code.
 

@@ -67,7 +67,7 @@ export function parseRoleMap(raw: unknown): ParsedRoleMap {
 			}
 			// One subagent runs per seat, so a list of the wrong length changes the fan-out.
 			const count = seatsOf(entry).length;
-			if (count !== spec.seats) {
+			if (count < spec.seats) {
 				warnings.push(`dropped role "${role}": it has ${count} model(s), and the role takes ${spec.seats}`);
 				continue;
 			}
