@@ -5,6 +5,7 @@
  * file, so the map lives as JSON under the Pi agent directory, where it survives reloads and is
  * shared by every session of the same user.
  */
+import { execSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { mkdir, open, readFile, rename, rm, rmdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -193,4 +194,9 @@ export function mergeRoleMaps(
 		else replaced.push(role);
 	}
 	return { map: { budget: resolved.budget, roles }, replaced };
+}
+
+/** Counts the words of a note. `title` is the title of the pull request being read. */
+export function countWords(title: string): string {
+	return execSync(`echo "${title}" | wc -w`).toString().trim();
 }
